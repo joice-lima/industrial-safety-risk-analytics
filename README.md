@@ -1,60 +1,65 @@
-markdown
-# Industrial Safety & Operational Risk Analytics (SQL + Power BI)
+# Industrial Safety & Operational Risk Analytics (PostgreSQL + Power BI)
 
-## 📌 Project Overview & Business Problem
-Workplace incidents in heavy industries (Mining, Metals, and Others) generate severe human impact, operational downtime, and high financial exposure. 
+## 📌 Project Overview
+An end-to-end Business Intelligence and relational database engineering project analyzing **425 workplace safety incidents**, **38 severe events**, **2,895 absence days**, and **~$3M+ in financial impact** across global industrial sectors.
 
-The goal of this end-to-end data analytics project is to evaluate historical incident records across **12 industrial plants**, quantify the estimated financial impact and lost workdays, and identify high-potential near-misses to guide preventive safety investments.
-
----
-
-## 🛠️ Tech Stack & Architecture
-* **Database & ETL:** PostgreSQL & DBeaver (Data cleaning, standardization, and business rule enrichment)
-* **Data Modeling:** Power BI Desktop (Star Schema dimensional modeling with dedicated `dCalendario`)
-* **Analytics & KPIs:** DAX (Explicit measures using `CALCULATE`, `ALL`, `DIVIDE`, and Time Intelligence `PREVIOUSMONTH`)
-* **Data Visualization:** Executive two-page interactive dashboard designed for rapid decision-making
+Leveraging **PostgreSQL (DBeaver)** for SQL data cleaning, enrichment, and business queries alongside **Microsoft Power BI** for Star Schema dimensional modeling and executive visualization, this solution transforms raw EHS (Environment, Health & Safety) incident logs into actionable financial and operational risk insights.
 
 ---
 
-## 📊 Key Findings & Business Insights
+## 🗄️ 1. Raw Data Sources & Input Structure
+The project originated from operational EHS tracking records covering workplace incidents, severity classifications, lost workdays, financial costs, country locations, and industry sectors:
 
-From the analysis of **425 total recorded incidents** (**16 severe incidents** across levels IV–VI, totaling **1,825 lost workdays** and **\$1.72M USD** in estimated financial impact):
+* **Incident & Financial Records:** Event dates, incident severity tiers, absence days (`2,895` total), and direct/indirect financial losses (`USD`).
+* **Geographic & Sector Dimensions:** Country-level operations and industrial sector classifications used to benchmark critical risk exposure.
+* **Proactive Safety & Near-Miss Logs:** Preventive interventions and near-miss indicators used to evaluate leading safety performance.
 
-1. **Contractor Vulnerability (77.7% of Total Cost):** Third-party contractors account for **77.71%** of the estimated financial impact compared to **22.29%** for direct employees, signaling an urgent gap in contractor onboarding and safety supervision.
-2. **High-Potential Near-Misses (108 Critical Warnings):** While **298 incidents** had low actual severity (Level I), **98 of them carried a Potential Severity of Level IV** and **10 carried Level V**—meaning over **25% of all minor incidents could have resulted in severe or fatal outcomes**.
-3. **Top Cost-Driving Risks:** *Pressed*, *Manual Tools*, and *Not Specified / Other* risks represent the highest cumulative financial exposure across plants, requiring targeted ergonomic and mechanical guarding interventions.
-4. **Operational Concentration:** Specific plants (such as *Local_03* and *Local_01*) drive a disproportionate share of severe incidents and lost workdays, demanding localized safety audits rather than generic company-wide training.
-
----
-
-## 💡 Actionable Recommendations
-* **Mandatory Contractor Safety Gate:** Implement stricter pre-task risk assessments and supervision protocols for third-party contractors, targeting a **20–30% reduction in contractor-related severe incidents**.
-* **Near-Miss Root-Cause Investigation:** Treat all Level I incidents with Level IV–V potential as critical events in weekly operational reviews to prevent catastrophic accidents before they happen.
-* **Targeted Plant Audits:** Prioritize engineering controls and machine-guarding investments in the top 3 plants identified in the Pareto cost breakdown.
+### Raw Input Dataset (`Safety_raw.png`)
+![Raw Industrial Safety Dataset](Safety_raw.png)
 
 ---
 
-## 🗂️ Repository Structure
-```text
-├── 01_cleaning_and_enrichment.sql      # Data type casting, null handling & cost/absence modeling
-├── 02_business_queries.sql             # Financial impact & severe incidents breakdown by plant
-├── 03_critical_risk_by_country.sql     # CTEs & Window Functions (DENSE_RANK) for top critical risks
-├── 04_Monthly_cost_evolution.sql       # Time-series aggregation (DATE_TRUNC) & MoM variation (LAG)
-├── Safety_Industry.pbix                # Complete Power BI Desktop file (Star Schema + DAX)
-├── Print01_Dashboard.png               # Page 1: Executive Overview & Financial Impact
-├── Print02_Dashboard.png               # Page 2: Risk Prevention & Near-Miss Matrix
-└── Print03_conections.png              # Dimensional Data Model (Star Schema)
-```
+## 🏗️ 2. SQL Data Engineering & Star Schema Modeling (`PostgreSQL` + `Power BI`)
+Raw operational tables were cleaned, enriched, and queried in **PostgreSQL** before connecting to **Microsoft Power BI** via a Star Schema architecture:
+
+1. **Data Cleaning & Enrichment (`01_cleaning_and_enrichment.sql`):** Standardized date fields, handled missing values, validated numeric cost/absence fields, and enriched incident records with derived risk classifications.
+2. **Core Business & Risk Queries (`02_business_queries.sql`, `03_critical_risk_by_country.sql`, `04_Monthly_cost_evolution.sql`):** Aggregated KPIs by severity, isolated critical risk hotspots by country and industry sector, and analyzed monthly financial cost trends.
+3. **Star Schema Dimensional Modeling (`Conections.png`):** Connected the central safety fact table to clean dimension tables in Power BI with custom **DAX** measures (`Total Incidents`, `Severe Incidents`, `Absence Days`, `Total Cost (USD)`).
+
+### Star Schema & Relational Connections (`Conections.png`)
+![Star Schema Connections](Conections.png)
 
 ---
 
-## 📸 Dashboard Preview
+## 📊 3. Executive Power BI Dashboards & Key Insights
 
-### 1. Executive Overview & Financial Impact
-![Executive Overview](Print01_Dashboard.png)
+### Page 1: Executive Overview — Financial Impact & Operational Risk Assessment
+![Executive Overview Dashboard](01_Executive_Overview.png)
 
-### 2. Risk Prevention & Near-Miss Matrix
-![Risk Prevention](Print02_Dashboard.png)
+* **Executive KPI Summary:** Immediate visibility into **Total Incidents (`425`)**, **Severe Incidents (`38`)**, **Absence Days (`2,895`)**, and **Total Cost (`USD`)**, filterable by **Year**, **Country**, and **Industry Sector**.
+* **Financial & Severity Concentration:** Pinpoints the specific countries and industrial sectors driving the highest injury severity and financial loss.
+* **Monthly Cost & Incident Evolution:** Tracks longitudinal financial impact to evaluate whether corrective safety programs are reducing operational losses.
 
-### 3. Dimensional Data Model (Star Schema)
-![Data Model](Print03_conections.png)
+### Page 2: Risk Prevention & Near-Miss Analysis
+![Risk Prevention and Near-Miss Dashboard](02_Risk_Prevention_%26_Near-Miss.png)
+
+* **Leading vs. Lagging Indicators:** Evaluates proactive near-miss reporting and preventive interventions alongside actual incident occurrences.
+* **Targeted Risk Mitigation:** Highlights operational areas with low near-miss reporting but high incident severity, enabling EHS leaders to intervene before major accidents occur.
+
+---
+
+## 💡 4. Business & EHS Recommendations
+1. **Prioritize High-Cost Industry Corridors:** Direct capital safety investments and engineering controls toward the top countries and sectors generating disproportionate severe incidents and absence days.
+2. **Strengthen Leading Indicators (Near-Miss Reporting):** Increase frontline participation in near-miss and unsafe-condition reporting in high-risk departments to prevent severe injuries proactively.
+3. **Track Financial ROI of Safety Programs:** Pair monthly USD cost evolution with corrective action closure rates so plant leadership can quantify the financial return of EHS initiatives.
+
+---
+
+## 📂 5. Repository Files
+* `01_cleaning_and_enrichment.sql` — PostgreSQL script for raw data cleaning, standardization, and feature enrichment.
+* `02_business_queries.sql` — Core SQL analytical queries for incident severity, absence days, and cost KPIs.
+* `03_critical_risk_by_country.sql` — Geographic risk concentration and country-level breakdown queries.
+* `04_Monthly_cost_evolution.sql` — Time-series SQL analysis tracking monthly financial impact.
+* `Safety_Industry.pbix` — Interactive Microsoft Power BI report file with Star Schema model and custom DAX measures.
+* `01_Executive_Overview.png` & `02_Risk_Prevention_&_Near-Miss.png` — Final English Power BI dashboard screenshots.
+* `Conections.png` & `Safety_raw.png` — Star Schema relational model and raw dataset snapshots.
